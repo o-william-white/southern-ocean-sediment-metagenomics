@@ -1,0 +1,64 @@
+### MultiQC Configuration
+### Order sections to match the pipeline workflow
+
+# Set the analysis title
+title: "Marine sediment analysis"
+subtitle: "Quality Control Report"
+
+# Module execution order in the report
+module_order:
+  - fastqc
+  - adapterremoval
+  - kraken
+  - malt
+
+# Kraken reports are named <sample>_<db>_kraken2.report; this leaves <sample>_nt / <sample>_organelle
+# MALT names samples after its input file (<sample>_dedup.fq.gz)
+extra_fn_clean_exts:
+  - "_kraken2"
+  - "_dedup"
+
+# Match MALT logs by name; the default banner match only looks at the first 2 lines
+sp:
+  malt:
+    fn: "*_malt.log"
+    contents: "+++++ Aligning file:"
+    num_lines: 1000
+
+#extra_fn_clean_exts:
+#  - "_R1_merged"
+#  - "_R2_merged"
+#  - "_flagstat"
+#  - "_marked_duplicates"
+#  - "_sorted"
+#  - ".settings"
+
+# Customize section titles and descriptions
+# section_comments:
+#   fastqc: "Raw sequence quality before processing"
+#   adapterremoval: "Adapter and quality trimming results"
+#   bwa: "Read alignment to reference"
+#   samtools: "Alignment quality statistics (flagstat, coverage)"
+#   picard: "Duplicate marking and hybrid capture metrics"
+#   bedtools: "Coverage across targeted regions"
+#   bcftools: "Variant calling and filtering statistics"
+# 
+# # Hide sections we don't want (optional)
+# # Uncomment to exclude any tools
+# # skip_modules:
+# #   - kraken2
+# 
+# # Report styling
+# report_header_info:
+#   - Contact E-mail: ''
+#   - Application Type: 'Exome Capture'
+#   - Project Type: 'Variant Calling'
+# 
+# # Max table rows before collapsing
+# max_table_rows: 500
+# 
+# # Keep plots interactive
+# interactive_plots: true
+# 
+# # Generate standalone HTML
+# make_data_dir: true
